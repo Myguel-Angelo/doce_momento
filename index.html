@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doce Momento - Mesa Interativa</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Tela 1: Splash Screen -->
+  <section id="tela-splash" class="tela ativa">
+    <div class="splash-content">
+      <div class="logo">
+        <i data-lucide="coffee" class="logo-icon"></i>
+        <h1>Doce Momento</h1>
+        <p class="tagline">Cafeteria Artesanal</p>
+      </div>
+      <button class="btn-iniciar" onclick="navegarPara('tela-categorias')">
+        <i data-lucide="arrow-right"></i>
+        <span>Toque para Iniciar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Tela 2: Menu Principal (Categorias) -->
+  <section id="tela-categorias" class="tela">
+    <header class="header">
+      <h2>O que voce deseja?</h2>
+      <button class="btn-carrinho" onclick="navegarPara('tela-carrinho')">
+        <i data-lucide="shopping-cart"></i>
+        <span id="contador-carrinho">0</span>
+      </button>
+    </header>
+    <div class="categorias-grid">
+      <button class="categoria-card" onclick="selecionarCategoria('cafes')">
+        <i data-lucide="coffee" class="categoria-icon"></i>
+        <span class="categoria-nome">Cafes</span>
+      </button>
+      <button class="categoria-card" onclick="selecionarCategoria('bebidas')">
+        <i data-lucide="cup-soda" class="categoria-icon"></i>
+        <span class="categoria-nome">Bebidas</span>
+      </button>
+      <button class="categoria-card" onclick="selecionarCategoria('doces')">
+        <i data-lucide="cake" class="categoria-icon"></i>
+        <span class="categoria-nome">Doces</span>
+      </button>
+      <button class="categoria-card" onclick="selecionarCategoria('salgados')">
+        <i data-lucide="croissant" class="categoria-icon"></i>
+        <span class="categoria-nome">Salgados</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Tela 3: Listagem de Produtos -->
+  <section id="tela-produtos" class="tela">
+    <header class="header">
+      <button class="btn-voltar" onclick="navegarPara('tela-categorias')">
+        <i data-lucide="arrow-left"></i>
+        <span>Voltar</span>
+      </button>
+      <h2 id="titulo-categoria">Produtos</h2>
+      <button class="btn-carrinho" onclick="navegarPara('tela-carrinho')">
+        <i data-lucide="shopping-cart"></i>
+        <span id="contador-carrinho-2">0</span>
+      </button>
+    </header>
+    <div id="produtos-grid" class="produtos-grid"></div>
+  </section>
+
+  <!-- Modal de Customizacao -->
+  <div id="modal-customizacao" class="modal">
+    <div class="modal-content">
+      <button class="modal-fechar" onclick="fecharModal()">
+        <i data-lucide="x"></i>
+      </button>
+      <div id="modal-produto-info"></div>
+      <div class="customizacao-opcoes">
+        <div class="opcao-grupo">
+          <h4>Tamanho</h4>
+          <div class="tamanhos">
+            <label class="tamanho-opcao">
+              <input type="radio" name="tamanho" value="P" checked>
+              <span>P</span>
+            </label>
+            <label class="tamanho-opcao">
+              <input type="radio" name="tamanho" value="M">
+              <span>M (+R$ 2)</span>
+            </label>
+            <label class="tamanho-opcao">
+              <input type="radio" name="tamanho" value="G">
+              <span>G (+R$ 4)</span>
+            </label>
+          </div>
+        </div>
+        <div class="opcao-grupo">
+          <h4>Extras</h4>
+          <div class="extras">
+            <label class="extra-opcao">
+              <input type="checkbox" name="extra" value="Chantilly" data-preco="1.50">
+              <span>Chantilly (+R$ 1,50)</span>
+            </label>
+            <label class="extra-opcao">
+              <input type="checkbox" name="extra" value="Leite de Aveia" data-preco="2.00">
+              <span>Leite de Aveia (+R$ 2,00)</span>
+            </label>
+            <label class="extra-opcao">
+              <input type="checkbox" name="extra" value="Canela" data-preco="0.50">
+              <span>Canela (+R$ 0,50)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="preco-total">Total: R$ <span id="preco-item">0,00</span></span>
+        <button class="btn-adicionar" onclick="adicionarAoCarrinho()">Adicionar ao Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela 4: Carrinho -->
+  <section id="tela-carrinho" class="tela">
+    <header class="header">
+      <button class="btn-voltar" onclick="navegarPara('tela-categorias')">
+        <i data-lucide="arrow-left"></i>
+        <span>Continuar Comprando</span>
+      </button>
+      <h2>Seu Pedido</h2>
+      <span></span>
+    </header>
+    <div id="carrinho-lista" class="carrinho-lista"></div>
+    <div class="carrinho-footer">
+      <div class="total-info">
+        <span>Total:</span>
+        <span class="total-valor">R$ <span id="total-carrinho">0,00</span></span>
+      </div>
+      <button class="btn-pagamento" onclick="navegarPara('tela-pagamento')" id="btn-pagar">
+        Ir para Pagamento
+      </button>
+    </div>
+  </section>
+
+  <!-- Tela 5: Pagamento -->
+  <section id="tela-pagamento" class="tela">
+    <header class="header">
+      <button class="btn-voltar" onclick="navegarPara('tela-carrinho')">Voltar</button>
+      <h2>Pagamento</h2>
+      <span></span>
+    </header>
+    <div class="pagamento-content">
+      <div class="resumo-pedido">
+        <h3>Resumo do Pedido</h3>
+        <p>Total: <strong>R$ <span id="total-pagamento">0,00</span></strong></p>
+      </div>
+      
+      <div class="dividir-conta">
+        <h4>Dividir conta?</h4>
+        <div class="divisor-controles">
+          <button onclick="alterarDivisao(-1)">-</button>
+          <span id="num-pessoas">1</span>
+          <button onclick="alterarDivisao(1)">+</button>
+        </div>
+        <p class="valor-dividido">Valor por pessoa: R$ <span id="valor-por-pessoa">0,00</span></p>
+      </div>
+
+      <div class="metodos-pagamento">
+        <h4>Forma de Pagamento</h4>
+        <div class="metodos-grid">
+          <button class="metodo-btn" onclick="selecionarMetodo('pix', this)">
+            <i data-lucide="qr-code"></i>
+            <span>PIX</span>
+          </button>
+          <button class="metodo-btn" onclick="selecionarMetodo('cartao', this)">
+            <i data-lucide="credit-card"></i>
+            <span>Cartao</span>
+          </button>
+          <button class="metodo-btn" onclick="selecionarMetodo('dinheiro', this)">
+            <i data-lucide="banknote"></i>
+            <span>Dinheiro</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="area-pix" class="area-pagamento">
+        <div class="qr-code">
+          <div class="qr-placeholder">
+            <i data-lucide="qr-code" size="120"></i>
+          </div>
+        </div>
+        <p>Escaneie o QR Code para pagar</p>
+        <button class="btn-simular" onclick="simularPagamento()">Simular Pagamento Recebido</button>
+      </div>
+
+      <div id="area-cartao" class="area-pagamento">
+        <div class="qr-placeholder">
+          <i data-lucide="smartphone-charging" size="60"></i>
+        </div>
+        <p class="instrucao-pagamento">Aproxime ou insira seu cartao na maquina</p>
+        <button class="btn-simular" onclick="simularPagamento()">Simular Pagamento Aprovado</button>
+      </div>
+
+      <div id="area-dinheiro" class="area-pagamento">
+        <div class="qr-placeholder">
+          <i data-lucide="coins" size="60"></i>
+        </div>
+        <p class="instrucao-pagamento">Dirija-se ao caixa para efetuar o pagamento em dinheiro</p>
+        <button class="btn-simular" onclick="simularPagamento()">Confirmar Pagamento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tela 6: Confirmacao -->
+  <section id="tela-confirmacao" class="tela">
+    <div class="confirmacao-content">
+      <div class="check-icon">
+        <i data-lucide="check" size="60"></i>
+      </div>
+      <h2>Pedido Confirmado!</h2>
+      <p class="numero-pedido">Pedido #<span id="numero-pedido">000</span></p>
+      
+      <div class="status-preparo">
+        <h4>Tempo estimado de preparo</h4>
+        <div class="barra-progresso">
+          <div class="barra-preenchimento" id="barra-preparo"></div>
+        </div>
+        <p id="tempo-restante">Preparando seu pedido...</p>
+      </div>
+
+      <button class="btn-novo-pedido" onclick="novoPedido()">Fazer Novo Pedido</button>
+    </div>
+  </section>
+
+  <script src="./script.js"></script>
+</body>
+</html>
